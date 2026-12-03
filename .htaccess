@@ -1,0 +1,25 @@
+# nbblog · Apache 伪静态与目录保护（Nginx/OpenResty 见部署配置）
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 已存在的文件/目录直接返回（静态资源、上传文件）
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 其余全部交给唯一入口
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# 敏感文件禁止直接访问
+<FilesMatch "\.(env|md|sql|log|lock|json)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+Options -Indexes

@@ -1,0 +1,70 @@
+{
+  "id": "ai-assist",
+  "name": "AI 写作助手",
+  "version": "1.0.1",
+  "author": "nbblog",
+  "description": "接入 DeepSeek：一键识别分类、补充话题、生成别名与摘要、整理正文排版，并自动生成 1200×630 封面图",
+  "requires": { "app": ">=2.0.3", "php": ">=8.1", "plugins": [] },
+  "hooks": ["admin.content.editor"],
+  "permissions": [],
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "DeepSeek API Key",
+      "type": "text",
+      "default": "",
+      "hint": "sk- 开头。在 platform.deepseek.com → API keys 创建，充 10 元能用很久"
+    },
+    {
+      "key": "model",
+      "label": "模型",
+      "type": "select",
+      "default": "deepseek-chat",
+      "options": {
+        "deepseek-chat": "deepseek-chat（快、便宜，推荐）",
+        "deepseek-reasoner": "deepseek-reasoner（慢 4 倍、贵 4 倍，质量略高）"
+      }
+    },
+    {
+      "key": "auto_on_save",
+      "label": "保存时自动整理",
+      "type": "switch",
+      "default": false,
+      "hint": "开启后每次保存文章都会先跑一次 AI，会多等几秒并产生费用；默认只在点「AI 整理」时执行"
+    },
+    {
+      "key": "polish",
+      "label": "整理正文排版",
+      "type": "switch",
+      "default": true,
+      "hint": "统一标题层级、补全段落、清理空标签；关闭则只识别分类/话题/别名/摘要"
+    },
+    {
+      "key": "make_cover",
+      "label": "自动生成封面",
+      "type": "switch",
+      "default": true,
+      "hint": "本地用 GD 生成 1200×630 渐变封面，不额外花钱；已设置封面的文章不会被覆盖"
+    },
+    {
+      "key": "cover_style",
+      "label": "封面配色",
+      "type": "select",
+      "default": "auto",
+      "options": {
+        "auto": "按标题自动取色",
+        "blue": "静谧蓝",
+        "green": "森林绿",
+        "purple": "紫罗兰",
+        "orange": "暖橙",
+        "dark": "深夜黑"
+      }
+    },
+    {
+      "key": "max_topics",
+      "label": "最多话题数",
+      "type": "number",
+      "default": 3
+    }
+  ]
+}

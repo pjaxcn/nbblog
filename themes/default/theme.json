@@ -1,0 +1,52 @@
+{
+  "id": "default",
+  "name": "Default",
+  "version": "1.1.5",
+  "author": "nbblog",
+  "description": "简洁双栏布局，浅色与深色自适应；登录弹窗内置防爆破验证码，含文章归档模板（年/月视图），兼容未配伪静态的动态地址",
+  "screenshot": "screenshot.png",
+  "parent": "",
+  "auth_popup": true,
+  "page_templates": {
+    "default": "默认页面",
+    "about": "关于博主",
+    "links": "友情链接"
+  },
+  "requires": { "app": ">=2.0.0", "php": ">=8.1" },
+  "options": [
+    {
+      "key": "show_cover",
+      "label": "列表显示封面",
+      "type": "switch",
+      "default": true,
+      "hint": "关闭后列表卡片只显示文字"
+    },
+    {
+      "key": "show_sidebar",
+      "label": "显示右侧栏",
+      "type": "switch",
+      "default": true,
+      "hint": "关闭后内容区铺满"
+    },
+    {
+      "key": "show_editor",
+      "label": "首页显示发布框",
+      "type": "switch",
+      "default": true,
+      "hint": "登录用户可以直接在首页发笔记"
+    },
+    {
+      "key": "card_excerpt_lines",
+      "label": "摘要行数",
+      "type": "number",
+      "default": 2,
+      "hint": "列表卡片摘要最多显示几行（1–4）"
+    },
+    {
+      "key": "accent_color",
+      "label": "主题色",
+      "type": "color",
+      "default": "#3366ff"
+    }
+  ]
+}

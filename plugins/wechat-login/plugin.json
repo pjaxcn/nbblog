@@ -1,0 +1,46 @@
+{
+  "id": "wechat-login",
+  "name": "微信登录",
+  "version": "1.1.1",
+  "author": "nbblog",
+  "description": "用微信开放平台（网站应用）扫码登录：在登录框下方加一个「微信登录」按钮，首次登录自动创建账号并绑定 openid",
+  "requires": { "app": ">=2.0.0", "php": ">=8.1", "plugins": [] },
+  "hooks": ["theme.auth.extra"],
+  "permissions": [],
+  "settings": [
+    {
+      "key": "app_id",
+      "label": "APP ID",
+      "type": "text",
+      "default": "",
+      "hint": "微信开放平台 → 管理中心 → 网站应用 → 应用详情里的 AppID"
+    },
+    {
+      "key": "app_secret",
+      "label": "AppSecret",
+      "type": "text",
+      "default": "",
+      "hint": "与 AppID 同页面的 AppSecret，请勿泄露"
+    },
+    {
+      "key": "redirect_uri",
+      "label": "回调地址",
+      "type": "text",
+      "default": "",
+      "hint": "留空自动使用 本站域名/auth/wechat/callback，需与开放平台登记的授权回调域一致"
+    },
+    {
+      "key": "auto_register",
+      "label": "首次登录自动注册",
+      "type": "switch",
+      "default": true,
+      "hint": "关闭后未绑定的微信会被拒绝"
+    },
+    {
+      "key": "button_text",
+      "label": "按钮文案",
+      "type": "text",
+      "default": "微信登录"
+    }
+  ]
+}

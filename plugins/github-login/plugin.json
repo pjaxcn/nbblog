@@ -1,0 +1,46 @@
+{
+  "id": "github-login",
+  "name": "GitHub 登录",
+  "version": "1.1.1",
+  "author": "nbblog",
+  "description": "用 GitHub OAuth App 登录：在登录框下方加一个「GitHub 登录」按钮，首次登录自动创建账号并绑定 GitHub 用户",
+  "requires": { "app": ">=2.0.0", "php": ">=8.1", "plugins": [] },
+  "hooks": ["theme.auth.extra"],
+  "permissions": [],
+  "settings": [
+    {
+      "key": "client_id",
+      "label": "Client ID",
+      "type": "text",
+      "default": "",
+      "hint": "GitHub → Settings → Developer settings → OAuth Apps → 应用详情里的 Client ID"
+    },
+    {
+      "key": "client_secret",
+      "label": "Client Secret",
+      "type": "text",
+      "default": "",
+      "hint": "同页面的 Client Secret（生成后只显示一次）"
+    },
+    {
+      "key": "redirect_uri",
+      "label": "回调地址",
+      "type": "text",
+      "default": "",
+      "hint": "留空自动使用 本站域名/auth/github/callback，需与 OAuth App 里填的 Authorization callback URL 完全一致"
+    },
+    {
+      "key": "auto_register",
+      "label": "首次登录自动注册",
+      "type": "switch",
+      "default": true,
+      "hint": "关闭后未绑定的 GitHub 账号会被拒绝"
+    },
+    {
+      "key": "button_text",
+      "label": "按钮文案",
+      "type": "text",
+      "default": "GitHub 登录"
+    }
+  ]
+}

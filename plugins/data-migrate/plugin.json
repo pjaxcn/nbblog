@@ -1,0 +1,12 @@
+{
+  "id": "data-migrate",
+  "name": "数据转移",
+  "version": "1.0.1",
+  "author": "nbblog",
+  "description": "把 emlog、Z-Blog PHP、WordPress 的数据导入本站：上传数据库导出的 .sql（支持 WordPress 的 .xml），先预览统计再执行迁移",
+  "requires": { "app": ">=2.0.0", "php": ">=8.1", "plugins": [] },
+  "hooks": [],
+  "permissions": [],
+  "admin_page": "/admin/data-migrate",
+  "settings": []
+}
